@@ -1421,3 +1421,134 @@ export function PersonalSkillsSection() {
     </section>
   )
 }
+
+export function OrganizationSection() {
+  const { t } = useLanguage()
+  const [active, setActive] = useState(0)
+  const [hover, setHover] = useState(false)
+  const photos = ['/galeri/proj-1-1.jpg', '/galeri/proj-1-2.jpg', '/galeri/proj-1-3.jpg', '/galeri/proj-1-4.jpg']
+  const tags = t('proj.1.tags').split('|')
+  const tile = (extra: string) =>
+    `w-full bg-[var(--card-bg)] rounded-2xl overflow-hidden border transition-all duration-500 cursor-pointer relative ${extra} ${
+      hover ? 'ring-2 ring-sage-500 shadow-2xl border-sage-500/60 opacity-100' : 'opacity-90 border-[var(--card-border)] shadow-md hover:opacity-100'
+    }`
+  const hv = { onMouseEnter: () => setHover(true), onMouseLeave: () => setHover(false) }
+  return (
+    <section id="community" className="relative py-24 px-4 md:px-8 overflow-hidden font-sans">
+      <div className="absolute inset-0 pointer-events-none opacity-[0.03] dark:opacity-[0.1] z-0">
+        <svg className="w-full h-full" viewBox="0 0 1440 800" preserveAspectRatio="none" fill="none" stroke="currentColor">
+          <path d="M0 200C300 100 400 300 720 200C1040 100 1140 300 1440 200" strokeWidth="2" />
+          <path d="M0 400C300 300 400 500 720 400C1040 300 1140 500 1440 400" strokeWidth="2" />
+          <path d="M0 600C300 500 400 700 720 600C1040 500 1140 700 1440 600" strokeWidth="2" />
+        </svg>
+      </div>
+      <div className="relative z-10 max-w-7xl mx-auto">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+          <div>
+            <p className="text-[10px] tracking-[0.3em] uppercase text-[var(--muted)] mb-4 font-semibold">{t('proj.label')}</p>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
+              <TypewriterTitle text={t('proj.title')} />
+            </h2>
+          </div>
+          <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--card-bg)] border border-[var(--card-border)] text-xs font-semibold tracking-wider text-[var(--muted)] shrink-0 w-max">
+            {t('org.campus')}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
+          <div className="lg:col-span-5 grid grid-cols-3 gap-3 sm:gap-4 pr-0 lg:pr-4 lg:sticky lg:top-24 select-none">
+            <div className="flex flex-col gap-3 sm:gap-4 -translate-y-4">
+              <div {...hv} onClick={() => setActive((a) => (a + 1) % photos.length)} className={tile('aspect-[4/5] group')} title={t('org.view')}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={photos[active]} alt={t('proj.1.inst')} className="w-full h-full object-cover" />
+                <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-white text-[9px] font-medium flex items-center gap-1 shadow-md pointer-events-none">
+                  <span>{active + 1}/{photos.length}</span>
+                  <span className="opacity-60">•</span>
+                  <span>{t('proj.1.inst')}</span>
+                </div>
+              </div>
+              <div {...hv} className={tile('aspect-square flex items-center justify-center bg-sage-500/10')}>
+                <span className="text-center font-black tracking-tight text-sage-600 dark:text-sage-400 leading-none text-2xl sm:text-3xl px-2">{t('proj.1.inst')}</span>
+              </div>
+            </div>
+            <div className="flex flex-col gap-3 sm:gap-4 translate-y-3">
+              <div {...hv} onClick={() => setActive(1)} className={tile('aspect-square')}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={photos[1]} alt={t('proj.1.inst')} className="w-full h-full object-cover" />
+              </div>
+              <div {...hv} onClick={() => setActive(2)} className={tile('aspect-[4/5]')}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={photos[2]} alt={t('proj.1.inst')} className="w-full h-full object-cover" />
+              </div>
+            </div>
+            <div className="flex flex-col gap-3 sm:gap-4 -translate-y-6">
+              <div {...hv} onClick={() => setActive(3)} className={tile('aspect-[4/5]')}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={photos[3]} alt={t('proj.1.inst')} className="w-full h-full object-cover" />
+              </div>
+              <div {...hv} className={tile('aspect-square')}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/galeri/cert-5.jpg" alt={t('proj.1.role')} className="w-full h-full object-cover" />
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 flex flex-col gap-4">
+            <div {...hv} className={`group p-6 rounded-3xl bg-[var(--card-bg)] border transition-all duration-300 shadow-sm flex flex-col cursor-pointer ${hover ? 'border-sage-500/70 shadow-lg -translate-y-1 ring-1 ring-sage-500/30' : 'border-[var(--card-border)] hover:border-[var(--muted)]'}`}>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                <div className="flex items-center gap-3">
+                  <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 transition-colors ${hover ? 'border-sage-500/50 text-sage-500 bg-sage-500/10' : 'border-[var(--card-border)] bg-[var(--background)] text-[var(--muted)]'}`}>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                      <line x1="16" y1="2" x2="16" y2="6" />
+                      <line x1="8" y1="2" x2="8" y2="6" />
+                      <line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className={`font-bold text-base sm:text-lg transition-colors ${hover ? 'text-sage-500' : 'text-[var(--foreground)]'}`}>{t('proj.1.inst')}</h3>
+                    <p className="text-xs font-semibold text-[var(--muted)]">{t('proj.1.role')} • <span className="opacity-75">{t('proj.1.loc')}</span></p>
+                  </div>
+                </div>
+                <span className={`text-[10px] tracking-wider px-2.5 py-1 rounded-full border self-start sm:self-auto shrink-0 font-medium transition-colors ${hover ? 'bg-sage-500/10 text-sage-500 border-sage-500/30' : 'bg-[var(--background)] border-[var(--card-border)] text-[var(--muted)]'}`}>
+                  {t('proj.1.period')}
+                </span>
+              </div>
+              <p className="text-[var(--muted)] text-xs sm:text-sm leading-relaxed mb-4 mt-2">{t('proj.1.sub')}</p>
+              <ul className="space-y-2 mb-4">
+                {t('proj.1.desc').split('|').map((x) => (
+                  <li key={x} className="flex items-start gap-2 text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
+                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-sage-500 shrink-0" />
+                    <span>{x}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--card-border)]/50">
+                {tags.map((tag) => (
+                  <span key={tag} className={`text-[10px] px-2 py-0.5 rounded-md border font-medium transition-colors ${hover ? 'bg-sage-500/10 text-sage-500 border-sage-500/20' : 'bg-[var(--background)] border-[var(--card-border)] text-[var(--muted)]'}`}>{tag}</span>
+                ))}
+              </div>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mt-4 pt-3 border-t border-[var(--card-border)]/40">
+                <span className="text-[10px] text-[var(--muted)] font-semibold uppercase tracking-wider">{t('org.docs')}</span>
+                <div className="flex items-center gap-2">
+                  {photos.map((img, i) => (
+                    <button
+                      key={img}
+                      type="button"
+                      onClick={(e) => { e.stopPropagation(); setActive(i); setHover(true) }}
+                      className={`w-12 h-8 rounded-lg overflow-hidden border transition-all duration-300 ${active === i ? 'border-sage-500 ring-2 ring-sage-500/50 scale-105 shadow-md' : 'border-[var(--card-border)] opacity-70 hover:opacity-100 hover:scale-105'}`}
+                      title={`${t('org.view')} ${i + 1}`}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={img} alt={`${t('proj.1.inst')} ${i + 1}`} className="w-full h-full object-cover" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

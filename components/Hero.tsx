@@ -52,9 +52,9 @@ export default function Hero() {
       </div>
 
       {/* Sapaan + nama + tagline (kiri) */}
-      <div className="hero-side hero-anim absolute left-[4vw] lg:left-[6vw] top-[47%] 2xl:left-auto 2xl:right-1/2 2xl:mr-[360px] 2xl:top-[50%] 2xl:w-[300px] z-20 hidden md:block max-w-[250px] lg:max-w-[300px] pointer-events-none" style={{ '--d': '1000ms' } as React.CSSProperties}>
+      <div className="hero-side hero-anim absolute left-[4vw] lg:left-[6vw] top-[41%] 2xl:left-auto 2xl:right-1/2 2xl:mr-[360px] 2xl:top-[50%] 2xl:w-[300px] z-20 hidden md:block max-w-[250px] lg:max-w-[300px] pointer-events-none" style={{ '--d': '1000ms' } as React.CSSProperties}>
         <p className="font-script text-3xl lg:text-4xl font-bold text-sage-600 dark:text-sage-400 -rotate-3 leading-none mb-1">{t('hero.hey')}</p>
-        <h1 className="text-2xl lg:text-4xl font-bold tracking-tight text-[var(--foreground)] leading-[1.05]">Hasna Khansa Silla Andraini, A.Md.T.</h1>
+        <h1 className="text-2xl lg:text-[32px] xl:text-4xl font-bold tracking-tight text-[var(--foreground)] leading-[1.05]">Hasna Khansa Silla Andraini<span className="whitespace-nowrap">, A.Md.T.</span></h1>
         <p className="mt-3 text-xs lg:text-[13px] leading-relaxed text-[var(--muted)]">{t('hero.tagline')}</p>
       </div>
 

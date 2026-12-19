@@ -1,9 +1,10 @@
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
-import WorkGallery, { ProjectGallery } from '@/components/WorkGallery'
+import WorkGallery from '@/components/WorkGallery'
 import {
   AboutSection,
   EducationSection,
+  OrganizationSection,
   AwardsSection,
   SkillsSection,
   PersonalSkillsSection,
@@ -28,7 +29,7 @@ export default function Home() {
         <WorkGallery />
       </FadeInSection>
       <FadeInSection>
-        <ProjectGallery />
+        <OrganizationSection />
       </FadeInSection>
       <FadeInSection>
         <AwardsSection />
