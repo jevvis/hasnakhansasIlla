@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Inter, Oswald } from 'next/font/google'
 import './globals.css'
 import { LanguageProvider } from '@/contexts/LanguageContext'
+import PrintDocument from '@/components/PrintDocument'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -62,6 +63,7 @@ export default function RootLayout({
       <body className={`${inter.variable} ${oswald.variable} font-sans antialiased`}>
         <LanguageProvider>
           {children}
+          <PrintDocument />
         </LanguageProvider>
       </body>
     </html>
